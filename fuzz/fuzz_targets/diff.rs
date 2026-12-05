@@ -1,6 +1,6 @@
 #![no_main]
 use libfuzzer_sys::fuzz_target;
-use jpegxl_rs::decode::{PixelFormat, Endianness};
+use jpegxl_rs::{decode::PixelFormat, Endianness};
 use image::{ImageDecoder, DynamicImage};
 fn log(s: &str) { if std::env::var("JD_LOG").is_ok() { eprintln!("{s}"); } }
 fuzz_target!(|d: &[u8]| {
