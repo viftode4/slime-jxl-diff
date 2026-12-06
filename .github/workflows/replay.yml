@@ -1,0 +1,20 @@
+name: replay
+on: workflow_dispatch
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: deps
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq cmake clang
+          rustup toolchain install nightly --profile minimal
+          cargo +nightly install cargo-fuzz --locked
+      - name: build
+        run: cargo +nightly fuzz build -O diff
+      - name: replay
+        run: |
+          sudo apt-get install -y -qq llvm
+          export ASAN_SYMBOLIZER_PATH=$(ls /usr/bin/llvm-symbolizer* | head -1)
+          for f in crashes/* seeds/*.jxl; do echo "=== $f"; ./fuzz/target/x86_64-unknown-linux-gnu/release/diff "$f" 2>&1 | head -40; done
