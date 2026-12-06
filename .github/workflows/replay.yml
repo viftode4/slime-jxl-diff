@@ -17,4 +17,4 @@ jobs:
         run: |
           sudo apt-get install -y -qq llvm
           export ASAN_SYMBOLIZER_PATH=$(ls /usr/bin/llvm-symbolizer* | head -1)
-          for f in crashes/* seeds/*.jxl; do echo "=== $f"; ./fuzz/target/x86_64-unknown-linux-gnu/release/diff "$f" 2>&1 | head -40; done
+          B=$(find . -name diff -type f -perm -u+x -path "*release*" | head -1); echo BIN=$B; for f in crashes/* seeds/5_*.jxl; do echo "=== $f"; $B "$f" 2>&1 | head -40; done
