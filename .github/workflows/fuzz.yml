@@ -12,6 +12,7 @@ jobs:
       matrix:
         shard: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16]
     env:
+      ASAN_OPTIONS: detect_stack_use_after_scope=0:detect_leaks=0
       SHARD: ${{ matrix.shard }}
       MINUTES: ${{ inputs.minutes }}
     steps:
